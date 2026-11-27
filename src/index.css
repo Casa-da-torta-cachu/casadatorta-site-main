@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-primary: "Young Serif", serif;
+  --font-secondary: "Hanken Grotesk", sans-serif;
+  --color-cream: #fcf8f2;
+  --color-cocoa: #2b1a14;
+  --color-cocoa-hover: #554743;
+  --color-gold: #e6a100;
+  --color-amber-soft: rgba(230, 161, 0, 0.17);
+  --color-caramel-band: rgba(217, 130, 43, 0.7);
+  --color-whatsapp: #25d366;
+  --color-ifood: #ea1d2c;
+  --color-ifood-hover: #fc0011;
+  --breakpoint-desktop: 921px;
+}
+
+:root {
+  --font-primary: "Young Serif", serif;
+  --font-secondary: "Hanken Grotesk", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #fcf8f2;
+  color: #2b1a14;
+  font-family: var(--font-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #fcf8f2;
+  color: #2b1a14;
+}
+
+/* Exact typography system extracted from casadatorta.com.br */
+.font-display {
+  font-family: var(--font-primary);
+  font-weight: 400;
+}
+
+.font-body {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+}
+
+/* ============================================================
+   ENTRANCE TRANSITIONS (scroll-reveal & above-the-fold)
+   Outer wrapper animates opacity/transform/filter; inner wrapper
+   handles hover/loop so transitions never conflict.
+   ============================================================ */
+
+.reveal-base {
+  will-change: transform, opacity, filter;
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-fade[data-visible="true"] {
+  opacity: 1;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-scale[data-visible="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.reveal-slide-left {
+  opacity: 0;
+  transform: translate3d(-56px, 0, 0);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-slide-left[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-slide-right {
+  opacity: 0;
+  transform: translate3d(56px, 0, 0);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-slide-right[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-blur {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate3d(0, 20px, 0);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-blur[data-visible="true"] {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-rise {
+  opacity: 0;
+  transform: translate3d(0, 56px, 0) scale(0.97);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s),
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0.08s);
+}
+.reveal-rise[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* On mobile (<= 920px), elements marked reveal-mobile-rise always rise cleanly from below when centered */
+@media screen and (max-width: 920px) {
+  .reveal-mobile-rise {
+    transform: translate3d(0, 48px, 0) scale(0.97);
+  }
+  .reveal-mobile-rise[data-visible="true"] {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ============================================================
+   EXACT HOVER & LOOP ANIMATIONS (replicated from casadatorta.com.br)
+   ============================================================ */
+
+.hover-lift,
+.hover-grow {
+  transition:
+    translate 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .hover-lift:hover {
+    translate: 0 -6px;
+    box-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.45);
+  }
+  .hover-grow:hover {
+    scale: 1.04;
+  }
+}
+
+.image-hover-zoom {
+  overflow: hidden;
+}
+.image-hover-zoom img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .image-hover-zoom:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cdt-loop-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes cdt-loop-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.04;
+  }
+}
+
+@keyframes cdt-loop-wobble {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -3deg;
+  }
+  75% {
+    rotate: 3deg;
+  }
+}
+
+@keyframes cdt-loop-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-2px, 0, 0) rotate(-1.5deg);
+  }
+  40% {
+    transform: translate3d(2px, 0, 0) rotate(1.5deg);
+  }
+  60% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-1deg);
+  }
+  80% {
+    transform: translate3d(1.5px, 0, 0) rotate(1deg);
+  }
+}
+
+@keyframes cdt-text-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.loop-float {
+  animation: 3.4s ease-in-out infinite cdt-loop-float;
+}
+
+.loop-pulse {
+  animation: 2.6s ease-in-out infinite cdt-loop-pulse;
+}
+
+.loop-wobble {
+  animation: 3s ease-in-out infinite cdt-loop-wobble;
+}
+
+.loop-shake {
+  animation: 1.6s ease-in-out infinite cdt-loop-shake;
+  will-change: transform;
+}
+
+.text-shimmer-once[data-visible="true"] .shimmer-target {
+  background-image: linear-gradient(
+    100deg,
+    currentColor 42%,
+    rgba(255, 255, 255, 0.85) 50%,
+    currentColor 58%
+  );
+  -webkit-text-fill-color: transparent;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 2.6s ease-in-out 0.35s both cdt-text-shimmer;
+}
+
+.text-shimmer-loop[data-visible="true"] .shimmer-target {
+  background-image: linear-gradient(
+    100deg,
+    currentColor 42%,
+    rgba(255, 255, 255, 0.85) 50%,
+    currentColor 58%
+  );
+  -webkit-text-fill-color: transparent;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 3s linear 0.35s infinite both cdt-text-shimmer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade,
+  .reveal-scale,
+  .reveal-slide-left,
+  .reveal-slide-right,
+  .reveal-blur,
+  .reveal-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .loop-float,
+  .loop-pulse,
+  .loop-wobble,
+  .loop-shake {
+    animation: none !important;
+  }
+  .text-shimmer-once .shimmer-target,
+  .text-shimmer-loop .shimmer-target {
+    -webkit-text-fill-color: currentColor !important;
+    background-image: none !important;
+    animation: none !important;
+  }
+  .hover-lift,
+  .hover-grow,
+  .image-hover-zoom img {
+    transition: none !important;
+  }
+  .hover-lift:hover,
+  .hover-grow:hover,
+  .image-hover-zoom:hover img {
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

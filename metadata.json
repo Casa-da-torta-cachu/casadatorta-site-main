@@ -1,0 +1,6 @@
+{
+  "name": "Casa da Torta em Cachoeiro de Itapemirim",
+  "description": "Em Cachoeiro de Itapemirim, encomende Torta Salgada, salgadinhos, docinhos e bolos. A Casa da Torta tem opções para festas, reuniões e momentos em família.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
