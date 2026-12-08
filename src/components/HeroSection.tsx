@@ -1,4 +1,10 @@
-import { HERO_DATA, IFOOD_URL, WHATSAPP_URL } from '../data/siteData';
+import {
+  CHRISTMAS_MENU_DATA,
+  HERO_DATA,
+  IFOOD_URL,
+  SHOW_CHRISTMAS_MENU,
+  WHATSAPP_URL,
+} from '../data/siteData';
 import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
 
@@ -118,21 +124,39 @@ export function HeroSection() {
               delay={0.1}
               hover="grow"
               immediate
-              className="w-full aspect-[612/600] xl:h-[600px]"
+              className="relative w-full aspect-[612/600] xl:h-[600px]"
             >
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={HERO_DATA.imageAlt}
-                className="block w-full h-full rounded-[11px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b1a14]"
+                aria-label={
+                  SHOW_CHRISTMAS_MENU
+                    ? CHRISTMAS_MENU_DATA.imageAlt
+                    : HERO_DATA.imageAlt
+                }
+                className="relative block w-full h-full rounded-[11px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b1a14]"
               >
                 <SafeImage
                   src={HERO_DATA.image}
                   alt={HERO_DATA.imageAlt}
                   loading="eager"
-                  className="w-full h-full rounded-[11px]"
+                  className={`w-full h-full rounded-[11px] ${
+                    SHOW_CHRISTMAS_MENU ? 'invisible' : ''
+                  }`}
                 />
+                {SHOW_CHRISTMAS_MENU && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <SafeImage
+                      src={CHRISTMAS_MENU_DATA.image}
+                      alt={CHRISTMAS_MENU_DATA.imageAlt}
+                      loading="eager"
+                      zoomOnHover={false}
+                      className="h-full aspect-[1024/1380] max-w-full rounded-[11px] shadow-[0_8px_28px_rgba(43,26,20,0.14)]"
+                      imgClassName="!object-cover !object-top"
+                    />
+                  </div>
+                )}
               </a>
             </Reveal>
           </div>

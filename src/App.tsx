@@ -1,5 +1,6 @@
 import { AboutSection } from './components/AboutSection';
 import { ComplementarySection } from './components/ComplementarySection';
+import { DecemberNoveltiesSection } from './components/DecemberNoveltiesSection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
@@ -15,6 +16,7 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <SpecialtiesSection />
+        <DecemberNoveltiesSection />
         <ComplementarySection />
         <OccasionsSection />
         <FinalCtaSection />

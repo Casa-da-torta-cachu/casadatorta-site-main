@@ -1,4 +1,9 @@
-import { ABOUT_DATA, WHATSAPP_URL } from '../data/siteData';
+import {
+  ABOUT_DATA,
+  CHRISTMAS_MENU_DATA,
+  SHOW_CHRISTMAS_MENU,
+  WHATSAPP_URL,
+} from '../data/siteData';
 import { Reveal } from './Reveal';
 import { SafeImage } from './SafeImage';
 
@@ -10,7 +15,9 @@ export function AboutSection() {
         <div className="flex flex-col items-center text-center max-w-[328px] mx-auto desktop:hidden py-2">
           <Reveal animation="rise">
             <p className="font-body text-[14px] leading-[1.3] text-[#2b1a14]">
-              {ABOUT_DATA.kicker}
+              {SHOW_CHRISTMAS_MENU
+                ? CHRISTMAS_MENU_DATA.mobileKicker
+                : ABOUT_DATA.kicker}
             </p>
           </Reveal>
 
@@ -19,14 +26,32 @@ export function AboutSection() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={ABOUT_DATA.imageAlt}
-              className="block w-full aspect-[328/437] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b1a14]"
+              aria-label={
+                SHOW_CHRISTMAS_MENU
+                  ? CHRISTMAS_MENU_DATA.imageAlt
+                  : ABOUT_DATA.imageAlt
+              }
+              className={`block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b1a14] ${
+                SHOW_CHRISTMAS_MENU
+                  ? 'aspect-[1024/1380] rounded-[10px] shadow-[0_8px_24px_rgba(43,26,20,0.12)]'
+                  : 'aspect-[328/437]'
+              }`}
             >
               <SafeImage
                 src={ABOUT_DATA.image}
                 alt={ABOUT_DATA.imageAlt}
-                className="w-full h-full"
+                className={`w-full h-full ${SHOW_CHRISTMAS_MENU ? 'hidden' : ''}`}
               />
+              {SHOW_CHRISTMAS_MENU && (
+                <SafeImage
+                  src={CHRISTMAS_MENU_DATA.image}
+                  alt={CHRISTMAS_MENU_DATA.imageAlt}
+                  loading="eager"
+                  zoomOnHover={false}
+                  className="w-full h-full"
+                  imgClassName="!object-cover !object-top"
+                />
+              )}
             </a>
           </Reveal>
 

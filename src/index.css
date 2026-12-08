@@ -48,6 +48,14 @@ body {
   font-weight: 400;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* ============================================================
    ENTRANCE TRANSITIONS (scroll-reveal & above-the-fold)
    Outer wrapper animates opacity/transform/filter; inner wrapper
@@ -253,6 +261,72 @@ body {
   will-change: transform;
 }
 
+@keyframes cdt-whatsapp-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.55),
+      0 6px 20px rgba(37, 211, 102, 0.45);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 0 12px rgba(37, 211, 102, 0),
+      0 8px 26px rgba(37, 211, 102, 0.55);
+  }
+}
+
+.whatsapp-pulse {
+  animation: 2.4s ease-in-out infinite cdt-whatsapp-pulse;
+  will-change: transform, box-shadow;
+}
+
+@keyframes cdt-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(12px, 0, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.whatsapp-bubble-in {
+  animation: 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards cdt-bubble-in;
+}
+
+@keyframes cdt-title-shake-once {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-12px, 0, 0) rotate(-2.4deg);
+  }
+  30% {
+    transform: translate3d(12px, 0, 0) rotate(2.4deg);
+  }
+  45% {
+    transform: translate3d(-10px, 0, 0) rotate(-1.6deg);
+  }
+  60% {
+    transform: translate3d(8px, 0, 0) rotate(1.6deg);
+  }
+  75% {
+    transform: translate3d(-4px, 0, 0) rotate(-0.8deg);
+  }
+  90% {
+    transform: translate3d(2px, 0, 0) rotate(0.4deg);
+  }
+}
+
+.title-shake-once {
+  animation: 0.7s ease-in-out 0.15s 1 both cdt-title-shake-once;
+  will-change: transform;
+}
+
 .text-shimmer-once[data-visible="true"] .shimmer-target {
   background-image: linear-gradient(
     100deg,
@@ -300,7 +374,9 @@ body {
   .loop-float,
   .loop-pulse,
   .loop-wobble,
-  .loop-shake {
+  .loop-shake,
+  .whatsapp-pulse,
+  .title-shake-once {
     animation: none !important;
   }
   .text-shimmer-once .shimmer-target,

@@ -1,3 +1,8 @@
+export const WHATSAPP_NUMBER = '5528999415508';
+
+export const buildWhatsAppUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
 export const WHATSAPP_URL =
   'https://wa.me/5528999415508?text=Ol%C3%A1,%20vim%20do%20Site%20e%20gostaria%20de%20realizar%20um%20pedido!';
 
@@ -27,7 +32,22 @@ export const SITE_IMAGES = {
   logoKolmmeBranca: '/src/assets/images/logo-agencia-kolmme-branca.png',
   logoOval: '/src/assets/images/casa-da-torta-logo-oval-Mwavj2r8L5GGZ4wY.png',
   logoRedonda: '/src/assets/images/logo-redonda-RiQeAtgvA1yfinao.png',
+  cardapioNatal: '/src/assets/images/cardapio-de-natal-casa-da-torta-cachoeiro-de-itapemirim.png',
+  novidadeBombomTravessa: '/src/assets/images/novidade-bombom-travessa-morango-uva-cachoeiro.jpeg',
+  novidadeEmpadao: '/src/assets/images/novidade-empadao-frango-requeijao-cachoeiro.jpeg',
+  novidadeManjarCoco: '/src/assets/images/novidade-manjar-de-coco-cachoeiro.png',
+  novidadeTortaLimao: '/src/assets/images/novidade-torta-de-limao-cachoeiro.png',
+  novidadeTortaMorango: '/src/assets/images/novidade-torta-de-morango-cachoeiro.png',
 } as const;
+
+// Altere para false após o Natal para remover o cardápio e voltar as imagens originais
+export const SHOW_CHRISTMAS_MENU = true;
+
+export const CHRISTMAS_MENU_DATA = {
+  image: SITE_IMAGES.cardapioNatal,
+  imageAlt: 'Cardápio de Natal Casa da Torta em Cachoeiro de Itapemirim',
+  mobileKicker: 'Confira o nosso Cardápio de Natal',
+};
 
 export const HERO_DATA = {
   kicker: '11 anos de Tradição em Cachoeiro',
@@ -98,6 +118,63 @@ export const SPECIALTIES_DATA = {
       textAnimation: 'slide-right',
     },
   ] satisfies SpecialtyItem[],
+};
+
+export interface DecemberNoveltyItem {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  whatsappMessage: string;
+}
+
+export const DECEMBER_NOVELTIES_DATA = {
+  kicker: 'Edição Especial',
+  title: 'Novidades de Dezembro',
+  subtitle:
+    'Delícias especiais de fim de ano preparadas sob encomenda. Clique em qualquer opção para pedir pelo WhatsApp.',
+  items: [
+    {
+      id: 'torta-de-limao',
+      title: 'Torta de Limão',
+      image: SITE_IMAGES.novidadeTortaLimao,
+      imageAlt: 'Torta de Limão artesanal em Cachoeiro de Itapemirim - Casa da Torta',
+      whatsappMessage:
+        'Olá, vim do Site e gostaria de saber mais sobre a Torta de Limão.',
+    },
+    {
+      id: 'torta-de-morango',
+      title: 'Torta de Morango',
+      image: SITE_IMAGES.novidadeTortaMorango,
+      imageAlt: 'Torta de Morango para festas em Cachoeiro de Itapemirim - Casa da Torta',
+      whatsappMessage:
+        'Olá, vim do Site e gostaria de saber mais sobre a Torta de Morango.',
+    },
+    {
+      id: 'bombom-na-travessa',
+      title: 'Bombom na Travessa',
+      image: SITE_IMAGES.novidadeBombomTravessa,
+      imageAlt: 'Doces de morango e uva em Cachoeiro de Itapemirim - Casa da Torta',
+      whatsappMessage:
+        'Olá, vim do Site e gostaria de saber mais sobre o Bombom na Travessa de morango e uva.',
+    },
+    {
+      id: 'empadao-frango-requeijao',
+      title: 'Empadão de Frango',
+      image: SITE_IMAGES.novidadeEmpadao,
+      imageAlt: 'Empadão de frango com requeijão em Cachoeiro de Itapemirim - Casa da Torta',
+      whatsappMessage:
+        'Olá, vim do Site e gostaria de saber mais sobre o Empadão de Frango.',
+    },
+    {
+      id: 'manjar-de-coco',
+      title: 'Manjar de Coco',
+      image: SITE_IMAGES.novidadeManjarCoco,
+      imageAlt: 'Manjar de coco com calda de ameixa em Cachoeiro de Itapemirim - Casa da Torta',
+      whatsappMessage:
+        'Olá, vim do Site e gostaria de saber mais sobre o Manjar de Coco.',
+    },
+  ] satisfies DecemberNoveltyItem[],
 };
 
 export interface ComplementaryItem {
