@@ -33,7 +33,7 @@ export function AboutSection() {
               }
               className={`block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2b1a14] ${
                 SHOW_CHRISTMAS_MENU
-                  ? 'aspect-[1024/1380] rounded-[10px] shadow-[0_8px_24px_rgba(43,26,20,0.12)]'
+                  ? 'aspect-[9/16] rounded-[10px] shadow-[0_8px_24px_rgba(43,26,20,0.12)]'
                   : 'aspect-[328/437]'
               }`}
             >
@@ -49,7 +49,7 @@ export function AboutSection() {
                   loading="eager"
                   zoomOnHover={false}
                   className="w-full h-full"
-                  imgClassName="!object-cover !object-top"
+                  imgClassName="!object-contain"
                 />
               )}
             </a>

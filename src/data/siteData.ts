@@ -32,7 +32,7 @@ export const SITE_IMAGES = {
   logoKolmmeBranca: '/src/assets/images/logo-agencia-kolmme-branca.png',
   logoOval: '/src/assets/images/casa-da-torta-logo-oval-Mwavj2r8L5GGZ4wY.png',
   logoRedonda: '/src/assets/images/logo-redonda-RiQeAtgvA1yfinao.png',
-  cardapioNatal: '/src/assets/images/cardapio-de-natal-casa-da-torta-cachoeiro-de-itapemirim.png',
+  cardapioNatal: '/src/assets/images/cardapio-de-natal-casa-da-torta-atualizado.jpeg',
   novidadeBombomTravessa: '/src/assets/images/novidade-bombom-travessa-morango-uva-cachoeiro.jpeg',
   novidadeEmpadao: '/src/assets/images/novidade-empadao-frango-requeijao-cachoeiro.jpeg',
   novidadeManjarCoco: '/src/assets/images/novidade-manjar-de-coco-cachoeiro.png',

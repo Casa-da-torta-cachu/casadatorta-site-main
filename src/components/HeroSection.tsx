@@ -152,8 +152,8 @@ export function HeroSection() {
                       alt={CHRISTMAS_MENU_DATA.imageAlt}
                       loading="eager"
                       zoomOnHover={false}
-                      className="h-full aspect-[1024/1380] max-w-full rounded-[11px] shadow-[0_8px_28px_rgba(43,26,20,0.14)]"
-                      imgClassName="!object-cover !object-top"
+                      className="h-full aspect-[9/16] max-w-full rounded-[11px] shadow-[0_8px_28px_rgba(43,26,20,0.14)]"
+                      imgClassName="!object-contain"
                     />
                   </div>
                 )}
